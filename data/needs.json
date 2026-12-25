@@ -1,0 +1,815 @@
+{
+  "version": "1.0.0",
+  "schema": "maslow_assistive_needs_v1",
+  "levels": [
+    {
+      "id": "physiological",
+      "order": 1,
+      "name": { "en": "Body & Comfort", "ur": "Jism aur Aaram" },
+      "maslowName": { "en": "Physiological", "ur": "Bunyadi Zaroorat" },
+      "color": "#EF4444",
+      "softBg": "rgba(239, 68, 68, 0.12)",
+      "border": "rgba(248, 113, 113, 0.45)",
+      "text": "#FCA5A5",
+      "icon": "heart-pulse"
+    },
+    {
+      "id": "safety",
+      "order": 2,
+      "name": { "en": "Safety & Support", "ur": "Hifazat aur Madad" },
+      "maslowName": { "en": "Safety", "ur": "Hifazat" },
+      "color": "#F59E0B",
+      "softBg": "rgba(245, 158, 11, 0.12)",
+      "border": "rgba(251, 191, 36, 0.45)",
+      "text": "#FCD34D",
+      "icon": "shield"
+    },
+    {
+      "id": "belonging",
+      "order": 3,
+      "name": { "en": "People & Love", "ur": "Apne aur Mohabbat" },
+      "maslowName": { "en": "Belonging", "ur": "Taaluq" },
+      "color": "#14B8A6",
+      "softBg": "rgba(20, 184, 166, 0.12)",
+      "border": "rgba(45, 212, 191, 0.45)",
+      "text": "#5EEAD4",
+      "icon": "users"
+    },
+    {
+      "id": "esteem",
+      "order": 4,
+      "name": { "en": "Respect & Choice", "ur": "Izzat aur Faisla" },
+      "maslowName": { "en": "Esteem", "ur": "Khud-Izzati" },
+      "color": "#38BDF8",
+      "softBg": "rgba(56, 189, 248, 0.12)",
+      "border": "rgba(125, 211, 252, 0.45)",
+      "text": "#7DD3FC",
+      "icon": "award"
+    },
+    {
+      "id": "self_actualization",
+      "order": 5,
+      "name": { "en": "Hope & Purpose", "ur": "Umeed aur Maqsad" },
+      "maslowName": { "en": "Self-Actualization", "ur": "Khud-Takmeel" },
+      "color": "#A78BFA",
+      "softBg": "rgba(167, 139, 250, 0.12)",
+      "border": "rgba(196, 181, 253, 0.45)",
+      "text": "#C4B5FD",
+      "icon": "sun"
+    }
+  ],
+  "needs": [
+    {
+      "id": "phys_breathing",
+      "level": "physiological",
+      "defaultOrder": 1,
+      "name": { "en": "Hard to Breathe", "ur": "Saans Mushkil" },
+      "urgency": "urgent",
+      "icon": "wind",
+      "message": {
+        "en": "Please come right away and help me sit upright to breathe comfortably.",
+        "ur": "Barah-e-karam foran aayein aur saans lene mein aasani ke liye mujhe seedha bithayein."
+      },
+      "replies": {
+        "en": [
+          "Coming right now",
+          "Calling a nurse to check",
+          "Helping you sit upright"
+        ],
+        "ur": [
+          "Abhi foran aa raha hoon",
+          "Nurse ko bula raha hoon",
+          "Aap ko seedha bitha raha hoon"
+        ]
+      }
+    },
+    {
+      "id": "phys_water",
+      "level": "physiological",
+      "defaultOrder": 2,
+      "name": { "en": "Water", "ur": "Paani" },
+      "urgency": "high",
+      "icon": "droplets",
+      "message": {
+        "en": "Could you please bring me a small sip of water?",
+        "ur": "Kya aap mujhe thoda sa paani pila sakte hain?"
+      },
+      "replies": {
+        "en": [
+          "Bringing water now",
+          "Warm or cool water?",
+          "In 2 minutes"
+        ],
+        "ur": [
+          "Abhi paani la raha hoon",
+          "Thanda ya normal paani?",
+          "2 minute mein deta hoon"
+        ]
+      }
+    },
+    {
+      "id": "phys_toilet",
+      "level": "physiological",
+      "defaultOrder": 3,
+      "name": { "en": "Toilet", "ur": "Washroom" },
+      "urgency": "urgent",
+      "icon": "bath",
+      "message": {
+        "en": "Please help me get to the toilet as soon as you can.",
+        "ur": "Barah-e-karam jaldi se washroom jaane mein meri madad karein."
+      },
+      "replies": {
+        "en": [
+          "Coming to help right now",
+          "Getting support ready",
+          "Wait 1 minute please"
+        ],
+        "ur": [
+          "Abhi madad ke liye aa raha hoon",
+          "Tayyari kar raha hoon",
+          "1 minute ruk jayein"
+        ]
+      }
+    },
+    {
+      "id": "phys_food",
+      "level": "physiological",
+      "defaultOrder": 4,
+      "name": { "en": "Hungry", "ur": "Bhook" },
+      "urgency": "normal",
+      "icon": "utensils",
+      "message": {
+        "en": "I am feeling hungry. Could you please bring something soft to eat?",
+        "ur": "Mujhe bhook lagi hai. Kya aap koi narm khana la sakte hain?"
+      },
+      "replies": {
+        "en": [
+          "Preparing your meal now",
+          "Would you like soup or fruit?",
+          "Coming with food in 10 min"
+        ],
+        "ur": [
+          "Khana tayyar kar raha hoon",
+          "Soup ya phal layun?",
+          "10 minute mein khana lata hoon"
+        ]
+      }
+    },
+    {
+      "id": "phys_temperature",
+      "level": "physiological",
+      "defaultOrder": 5,
+      "name": { "en": "Hot / Cold", "ur": "Garmi / Sardi" },
+      "urgency": "normal",
+      "icon": "thermometer",
+      "message": {
+        "en": "Please help adjust my blanket or the room temperature so I am comfortable.",
+        "ur": "Barah-e-karam mera kambal ya kamre ka darja-e-hararat theek kar dein."
+      },
+      "replies": {
+        "en": [
+          "Adjusting the fan/AC now",
+          "Bringing an extra blanket",
+          "Removing the heavy blanket"
+        ],
+        "ur": [
+          "Pankha/AC theek kar raha hoon",
+          "Aur kambal la raha hoon",
+          "Kambal hata raha hoon"
+        ]
+      }
+    },
+    {
+      "id": "phys_rest",
+      "level": "physiological",
+      "defaultOrder": 6,
+      "name": { "en": "Need Rest", "ur": "Aaram Chahiye" },
+      "urgency": "normal",
+      "icon": "moon",
+      "message": {
+        "en": "I feel tired and would like to rest quietly with softer light.",
+        "ur": "Main thak gaya hoon, roshni kam kar ke sukoon se aaram karna chahta hoon."
+      },
+      "replies": {
+        "en": [
+          "Dimming the lights now",
+          "Keeping the room quiet",
+          "I will check on you later"
+        ],
+        "ur": [
+          "Roshni kam kar raha hoon",
+          "Kamra khamosh rakhta hoon",
+          "Baad mein dekh loon ga"
+        ]
+      }
+    },
+    {
+      "id": "safe_position",
+      "level": "safety",
+      "defaultOrder": 1,
+      "name": { "en": "Adjust Position", "ur": "Karwat Badlein" },
+      "urgency": "high",
+      "icon": "move",
+      "message": {
+        "en": "Please help shift my body position gently so I feel safe and supported.",
+        "ur": "Barah-e-karam aaram se meri position ya karwat badalne mein madad karein."
+      },
+      "replies": {
+        "en": [
+          "Coming to reposition you",
+          "Adjusting your pillow too",
+          "Tell me when it feels right"
+        ],
+        "ur": [
+          "Abhi karwat badalwane aa raha hoon",
+          "Takiya bhi seedha karta hoon",
+          "Aaram lage to batayein"
+        ]
+      }
+    },
+    {
+      "id": "safe_discomfort",
+      "level": "safety",
+      "defaultOrder": 2,
+      "name": { "en": "Uncomfortable", "ur": "Takleef Hai" },
+      "urgency": "urgent",
+      "icon": "alert-circle",
+      "message": {
+        "en": "I feel uncomfortable right now. Please come check on me immediately.",
+        "ur": "Mujhe is waqt takleef mehsoos ho rahi hai. Barah-e-karam foran aayein."
+      },
+      "replies": {
+        "en": [
+          "On my way immediately",
+          "Calling the care team",
+          "Staying right beside you"
+        ],
+        "ur": [
+          "Abhi foran aa raha hoon",
+          "Care team ko bula raha hoon",
+          "Aap ke paas reh raha hoon"
+        ]
+      }
+    },
+    {
+      "id": "safe_call_nurse",
+      "level": "safety",
+      "defaultOrder": 3,
+      "name": { "en": "Call Nurse", "ur": "Nurse Bulayein" },
+      "urgency": "urgent",
+      "icon": "bell",
+      "message": {
+        "en": "Please ask the nurse or care attendant to come to my bedside.",
+        "ur": "Barah-e-karam nurse ya attendant ko mere paas bula dein."
+      },
+      "replies": {
+        "en": [
+          "Paging the nurse now",
+          "Nurse is on the way",
+          "I am here with you meanwhile"
+        ],
+        "ur": [
+          "Nurse ko ittela de di hai",
+          "Nurse aa rahi hain",
+          "Tab tak main aap ke paas hoon"
+        ]
+      }
+    },
+    {
+      "id": "safe_bedrail",
+      "level": "safety",
+      "defaultOrder": 4,
+      "name": { "en": "Bed / Support", "ur": "Bistar / Sahara" },
+      "urgency": "high",
+      "icon": "bed",
+      "message": {
+        "en": "Please check my bed angle, side rail, or pillow support.",
+        "ur": "Barah-e-karam mere bistar ki rail, unchai ya takiye ka sahara check karein."
+      },
+      "replies": {
+        "en": [
+          "Checking the bed rail now",
+          "Adjusting the headrest",
+          "Adding a support pillow"
+        ],
+        "ur": [
+          "Rail check kar raha hoon",
+          "Bistar ka sirhana set karta hoon",
+          "Sahare ke liye takiya deta hoon"
+        ]
+      }
+    },
+    {
+      "id": "safe_quiet",
+      "level": "safety",
+      "defaultOrder": 5,
+      "name": { "en": "Too Noisy", "ur": "Shor Zyada" },
+      "urgency": "normal",
+      "icon": "volume-x",
+      "message": {
+        "en": "The room feels too loud right now. Please help make it quieter.",
+        "ur": "Kamre mein shor zyada hai. Barah-e-karam thodi khamoshi kar dein."
+      },
+      "replies": {
+        "en": [
+          "Closing the door gently",
+          "Lowering TV/phone volume",
+          "Asking others to speak softly"
+        ],
+        "ur": [
+          "Darwaza band kar raha hoon",
+          "TV ki awaz kam karta hoon",
+          "Sab ko aahista bolne ko kehta hoon"
+        ]
+      }
+    },
+    {
+      "id": "safe_glasses",
+      "level": "safety",
+      "defaultOrder": 6,
+      "name": { "en": "Glasses / Light", "ur": "Ainak / Roshni" },
+      "urgency": "normal",
+      "icon": "glasses",
+      "message": {
+        "en": "Please help with my glasses or adjust the light so I can see clearly.",
+        "ur": "Barah-e-karam meri ainak dein ya roshni set karein taake saaf dikhe."
+      },
+      "replies": {
+        "en": [
+          "Bringing your glasses now",
+          "Cleaning your lenses first",
+          "Adjusting the lamp for you"
+        ],
+        "ur": [
+          "Aap ki ainak la raha hoon",
+          "Sheeshe saaf kar ke deta hoon",
+          "Lamp ki roshni theek karta hoon"
+        ]
+      }
+    },
+    {
+      "id": "bel_family",
+      "level": "belonging",
+      "defaultOrder": 1,
+      "name": { "en": "Call Family", "ur": "Ghar Walon Ko" },
+      "urgency": "high",
+      "icon": "phone",
+      "message": {
+        "en": "Please help me call or message my family so I can hear them.",
+        "ur": "Barah-e-karam mere ghar walon se baat karne mein madad karein."
+      },
+      "replies": {
+        "en": [
+          "Calling your family now",
+          "Sending them a message",
+          "They will join shortly"
+        ],
+        "ur": [
+          "Ghar walon ko call mila raha hoon",
+          "Unhein paigham bhej raha hoon",
+          "Woh thodi der mein aa rahe hain"
+        ]
+      }
+    },
+    {
+      "id": "bel_sit_with_me",
+      "level": "belonging",
+      "defaultOrder": 2,
+      "name": { "en": "Stay With Me", "ur": "Paas Baithein" },
+      "urgency": "normal",
+      "icon": "heart",
+      "message": {
+        "en": "Please sit beside me for a little while. I would like your company.",
+        "ur": "Barah-e-karam thodi der mere paas baith jayein, mujhe aap ka saath chahiye."
+      },
+      "replies": {
+        "en": [
+          "Sitting right here with you",
+          "I will stay for 10 minutes",
+          "Holding your hand gently"
+        ],
+        "ur": [
+          "Main aap ke paas baitha hoon",
+          "10 minute yahin rehta hoon",
+          "Main yahin hoon, befikr rahein"
+        ]
+      }
+    },
+    {
+      "id": "bel_talk",
+      "level": "belonging",
+      "defaultOrder": 3,
+      "name": { "en": "Talk to Me", "ur": "Baat Karein" },
+      "urgency": "normal",
+      "icon": "message-circle",
+      "message": {
+        "en": "Could you please talk to me or share some news about the family?",
+        "ur": "Kya aap mujh se baat kar sakte hain ya ghar ki khairiyat sunayein?"
+      },
+      "replies": {
+        "en": [
+          "Happy to chat with you",
+          "Sharing family updates now",
+          "Tell me yes/no if you prefer"
+        ],
+        "ur": [
+          "Zaroor, aayein baat karte hain",
+          "Ghar ki khairiyat batata hoon",
+          "Aap haan ya na mein batayein"
+        ]
+      }
+    },
+    {
+      "id": "bel_visitors",
+      "level": "belonging",
+      "defaultOrder": 4,
+      "name": { "en": "See a Friend", "ur": "Dost Se Milna" },
+      "urgency": "normal",
+      "icon": "user-plus",
+      "message": {
+        "en": "I would like to invite a visitor or close friend when they are free.",
+        "ur": "Jab waqt ho to main kisi qareebi dost ya rishtedar se milna chahta hoon."
+      },
+      "replies": {
+        "en": [
+          "Letting them know today",
+          "Scheduling a short visit",
+          "Setting up a video call"
+        ],
+        "ur": [
+          "Aaj unhein ittela deta hoon",
+          "Mulaqat ka waqt rakhta hoon",
+          "Video call ka intizam karta hoon"
+        ]
+      }
+    },
+    {
+      "id": "bel_gratitude",
+      "level": "belonging",
+      "defaultOrder": 5,
+      "name": { "en": "Thank You", "ur": "Shukriya" },
+      "urgency": "normal",
+      "icon": "smile",
+      "message": {
+        "en": "Thank you very much for taking care of me and being patient.",
+        "ur": "Mera khayal rakhne aur sabr karne ke liye aap ka bohat shukriya."
+      },
+      "replies": {
+        "en": [
+          "Always here for you",
+          "You are very welcome",
+          "Happy to help anytime"
+        ],
+        "ur": [
+          "Main hamesha aap ke saath hoon",
+          "Koi baat nahi, khushi hui",
+          "Jab bhi zaroorat ho batayein"
+        ]
+      }
+    },
+    {
+      "id": "bel_missing_home",
+      "level": "belonging",
+      "defaultOrder": 6,
+      "name": { "en": "Miss Home", "ur": "Ghar Yaad Aaya" },
+      "urgency": "normal",
+      "icon": "home",
+      "message": {
+        "en": "I am missing home right now. Please show me family photos or reassure me.",
+        "ur": "Mujhe ghar yaad aa raha hai. Barah-e-karam tasveerein dikhayein ya tasalli dein."
+      },
+      "replies": {
+        "en": [
+          "Showing family photos now",
+          "I understand, you are safe",
+          "Everyone sends their love"
+        ],
+        "ur": [
+          "Abhi tasveerein dikhata hoon",
+          "Samajh sakta hoon, aap mehfooz hain",
+          "Sab aap ko yaad kar rahe hain"
+        ]
+      }
+    },
+    {
+      "id": "est_slow_down",
+      "level": "esteem",
+      "defaultOrder": 1,
+      "name": { "en": "Speak Slowly", "ur": "Aahista Bolein" },
+      "urgency": "normal",
+      "icon": "clock",
+      "message": {
+        "en": "Please speak a little more slowly so I can understand every word.",
+        "ur": "Barah-e-karam thoda aahista bolein taake main achi tarah samajh sakoon."
+      },
+      "replies": {
+        "en": [
+          "Yes, I will slow down",
+          "Let me repeat that clearly",
+          "Take all the time you need"
+        ],
+        "ur": [
+          "Ji, main aahista bolta hoon",
+          "Dobara saaf batata hoon",
+          "Aaram se waqt lein"
+        ]
+      }
+    },
+    {
+      "id": "est_do_myself",
+      "level": "esteem",
+      "defaultOrder": 2,
+      "name": { "en": "Let Me Try", "ur": "Khud Karoon" },
+      "urgency": "normal",
+      "icon": "hand",
+      "message": {
+        "en": "Please give me a moment to try this myself while you stand nearby.",
+        "ur": "Barah-e-karam mujhe khud koshish karne ka mauqa dein, bas paas rahein."
+      },
+      "replies": {
+        "en": [
+          "Go ahead, I am right here",
+          "Proud of your effort",
+          "Signal me if you need help"
+        ],
+        "ur": [
+          "Koshish karein, main paas hoon",
+          "Aap bohat acha kar rahe hain",
+          "Madad chahiye to ishara karein"
+        ]
+      }
+    },
+    {
+      "id": "est_privacy",
+      "level": "esteem",
+      "defaultOrder": 3,
+      "name": { "en": "Privacy Please", "ur": "Tanhaai Chahiye" },
+      "urgency": "normal",
+      "icon": "lock",
+      "message": {
+        "en": "Could you please close the curtain and give me a moment of privacy?",
+        "ur": "Barah-e-karam parda laga dein aur mujhe thodi der akela chhor dein."
+      },
+      "replies": {
+        "en": [
+          "Closing the curtain now",
+          "Stepping outside briefly",
+          "Use the switch to call me"
+        ],
+        "ur": [
+          "Parda laga raha hoon",
+          "Bahar intezar kar raha hoon",
+          "Zaroorat ho to bula lein"
+        ]
+      }
+    },
+    {
+      "id": "est_freshen_up",
+      "level": "esteem",
+      "defaultOrder": 4,
+      "name": { "en": "Freshen Up", "ur": "Saaf Karna" },
+      "urgency": "normal",
+      "icon": "sparkles",
+      "message": {
+        "en": "Please help me wipe my face or freshen up so I feel tidy.",
+        "ur": "Barah-e-karam mera chehra saaf karne ya taaza hone mein madad karein."
+      },
+      "replies": {
+        "en": [
+          "Bringing a warm towel",
+          "Helping you comb your hair",
+          "Changing into fresh clothes"
+        ],
+        "ur": [
+          "Garam toliya la raha hoon",
+          "Baal seedhe kar deta hoon",
+          "Saaf kapre badalwata hoon"
+        ]
+      }
+    },
+    {
+      "id": "est_explain",
+      "level": "esteem",
+      "defaultOrder": 5,
+      "name": { "en": "Explain Plan", "ur": "Plan Batayein" },
+      "urgency": "normal",
+      "icon": "info",
+      "message": {
+        "en": "Please explain simply what is scheduled next for my day.",
+        "ur": "Barah-e-karam aasaan alfaz mein batayein ke aaj aage kya hoga."
+      },
+      "replies": {
+        "en": [
+          "Walking through your schedule",
+          "Next step is in 30 minutes",
+          "Asking the team to update you"
+        ],
+        "ur": [
+          "Aaj ka schedule batata hoon",
+          "Agla kaam 30 minute baad hai",
+          "Team se maloom kar ke batata hoon"
+        ]
+      }
+    },
+    {
+      "id": "est_choice",
+      "level": "esteem",
+      "defaultOrder": 6,
+      "name": { "en": "My Choice", "ur": "Meri Marzi" },
+      "urgency": "normal",
+      "icon": "check-square",
+      "message": {
+        "en": "Please ask me before deciding so I can choose using yes or no.",
+        "ur": "Barah-e-karam faisle se pehle mujh se haan ya na mein pooch lein."
+      },
+      "replies": {
+        "en": [
+          "Of course, you decide",
+          "I will ask before acting",
+          "Sending you two options now"
+        ],
+        "ur": [
+          "Bilkul, aap ka faisla hai",
+          "Kaam se pehle zaroor poochunga",
+          "Abhi do option poochta hoon"
+        ]
+      }
+    },
+    {
+      "id": "self_prayer",
+      "level": "self_actualization",
+      "defaultOrder": 1,
+      "name": { "en": "Prayer / Quiet", "ur": "Dua / Khamoshi" },
+      "urgency": "normal",
+      "icon": "feather",
+      "message": {
+        "en": "Please give me quiet time for prayer, reflection, or peaceful breathing.",
+        "ur": "Barah-e-karam mujhe dua aur sukoon se waqt guzarne dein."
+      },
+      "replies": {
+        "en": [
+          "Keeping everything peaceful",
+          "Playing soft recitation if wished",
+          "I will stay quiet nearby"
+        ],
+        "ur": [
+          "Kamre mein sukoon rakhta hoon",
+          "Chaho to halki tilawat lagayun",
+          "Main khamoshi se paas hoon"
+        ]
+      }
+    },
+    {
+      "id": "self_audio",
+      "level": "self_actualization",
+      "defaultOrder": 2,
+      "name": { "en": "Listen / Audio", "ur": "Sunna / Audio" },
+      "urgency": "normal",
+      "icon": "headphones",
+      "message": {
+        "en": "Please play some calm music, recitation, or an audiobook for me.",
+        "ur": "Barah-e-karam mere liye koi pur-sukoon awaz, naat ya audiobook lagayein."
+      },
+      "replies": {
+        "en": [
+          "Starting calm audio now",
+          "Adjusting volume comfortably",
+          "Want a different track?"
+        ],
+        "ur": [
+          "Pur-sukoon audio chala raha hoon",
+          "Awaz munasib kar deta hoon",
+          "Kuch aur lagayun?"
+        ]
+      }
+    },
+    {
+      "id": "self_window",
+      "level": "self_actualization",
+      "defaultOrder": 3,
+      "name": { "en": "Look Outside", "ur": "Bahar Dekhna" },
+      "urgency": "normal",
+      "icon": "sun",
+      "message": {
+        "en": "Please open the blinds or turn me so I can see daylight outside.",
+        "ur": "Barah-e-karam parda khol dein taake main bahar ki roshni dekh sakoon."
+      },
+      "replies": {
+        "en": [
+          "Opening the curtains now",
+          "Turning your view to window",
+          "Letting in fresh daylight"
+        ],
+        "ur": [
+          "Parda khol raha hoon",
+          "Rukh khidki ki taraf karta hoon",
+          "Taza roshni aane deta hoon"
+        ]
+      }
+    },
+    {
+      "id": "self_practice",
+      "level": "self_actualization",
+      "defaultOrder": 4,
+      "name": { "en": "Exercise Goal", "ur": "Mashq Ka Waqt" },
+      "urgency": "normal",
+      "icon": "target",
+      "message": {
+        "en": "I feel ready to practice my gentle daily movement or communication goal.",
+        "ur": "Main apni rozana ki aasan mashq ya bol-chaal ki koshish ke liye tayyar hoon."
+      },
+      "replies": {
+        "en": [
+          "Great spirit, let us begin",
+          "Setting up the session now",
+          "We will go at your pace"
+        ],
+        "ur": [
+          "Bohat khoob, shuru karte hain",
+          "Abhi tayyari kar raha hoon",
+          "Aap ki raftaar se chalenge"
+        ]
+      }
+    },
+    {
+      "id": "self_read",
+      "level": "self_actualization",
+      "defaultOrder": 5,
+      "name": { "en": "Read to Me", "ur": "Parh Kar Sunayein" },
+      "urgency": "normal",
+      "icon": "book-open",
+      "message": {
+        "en": "Could you please read a short passage or today's news aloud to me?",
+        "ur": "Kya aap mujhe koi achi kahani ya aaj ki khabrein parh kar suna sakte hain?"
+      },
+      "replies": {
+        "en": [
+          "Reading today's highlights",
+          "Getting your favorite book",
+          "Tell me when to pause"
+        ],
+        "ur": [
+          "Aaj ki khabrein sunata hoon",
+          "Aap ki pasandeeda kitaab lata hoon",
+          "Jab rukna ho bata dein"
+        ]
+      }
+    },
+    {
+      "id": "self_progress",
+      "level": "self_actualization",
+      "defaultOrder": 6,
+      "name": { "en": "Check Progress", "ur": "Behtari Batayein" },
+      "urgency": "normal",
+      "icon": "trending-up",
+      "message": {
+        "en": "Please tell me one small thing I am doing better this week.",
+        "ur": "Barah-e-karam mujhe batayein ke is hafte mujh mein kya behtari aayi hai."
+      },
+      "replies": {
+        "en": [
+          "Sharing your wins this week",
+          "Your communication is faster",
+          "You are making steady progress"
+        ],
+        "ur": [
+          "Is hafte ki kamiyabiyan batata hoon",
+          "Aap ka rabta pehle se tez hai",
+          "Aap musalsal behtar ho rahe hain"
+        ]
+      }
+    }
+  ],
+  "quickAskPrompts": [
+    {
+      "id": "ask_pain",
+      "en": "Are you feeling pain or discomfort right now?",
+      "ur": "Kya aap ko is waqt dard ya takleef mehsoos ho rahi hai?"
+    },
+    {
+      "id": "ask_position",
+      "en": "Do you want to sit up or adjust your pillow?",
+      "ur": "Kya aap seedha baithna ya takiya theek karwana chahte hain?"
+    },
+    {
+      "id": "ask_water",
+      "en": "Would you like a small sip of water?",
+      "ur": "Kya aap thoda sa paani peena chahte hain?"
+    },
+    {
+      "id": "ask_room",
+      "en": "Is it something about the room temperature or light?",
+      "ur": "Kya yeh kamre ki roshni ya garmi/sardi ke baare mein hai?"
+    },
+    {
+      "id": "ask_family",
+      "en": "Would you like me to call a family member?",
+      "ur": "Kya main kisi ghar wale ko call mila doon?"
+    },
+    {
+      "id": "ask_rest",
+      "en": "Would you prefer to rest quietly now?",
+      "ur": "Kya aap abhi khamoshi se aaram karna chahte hain?"
+    }
+  ]
+}

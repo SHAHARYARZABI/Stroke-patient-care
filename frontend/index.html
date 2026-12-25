@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1117" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Stroke Patient" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="/static/icon.svg" />
+  <link rel="apple-touch-icon" href="/static/apple-touch-icon.png" />
+  <title>Stroke Patient — Assistive Communication</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand-wrap" href="/">
+      <span class="brand-mark">S</span>
+      <span>Stroke Patient</span>
+    </a>
+    <nav class="nav">
+      <a href="/" class="active">Overview</a>
+      <a href="/patient">Patient</a>
+      <a href="/caretaker">Caretaker</a>
+      <a href="/setup">Setup</a>
+    </nav>
+    <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+      <button id="installBtn" class="btn" style="display:none;">Install App</button>
+      <a class="btn btn-primary" href="/patient">Open Patient</a>
+    </div>
+  </header>
+  <main class="container" style="padding-top:3rem;">
+    <p class="meta" style="color:var(--sky); margin-bottom:0.75rem;">Real-Time Assistive Communication · Maslow Hierarchy · Browser-Local MediaPipe</p>
+    <h1 style="font-size:clamp(2rem,4.5vw,3.4rem); line-height:1.12; margin:0; max-width:780px;">Clear, dignified communication for stroke recovery</h1>
+    <p class="muted" style="max-width:640px; margin-top:1rem; font-size:1rem; line-height:1.6;">
+      One-tap Maslow need tiles, live WebSocket alerts to mobile caretakers, strict 6-second AI fallback, and 6 easy selection methods — Hover Dwell, Voice, Keys 1–8, Blink Scan, Eye Gaze, and Face Switch.
+    </p>
+    <div style="display:flex; flex-wrap:wrap; gap:0.75rem; margin-top:1.75rem;">
+      <a class="btn btn-primary" href="/patient" style="padding:0.8rem 1.4rem; font-size:0.95rem;">Open Patient Screen</a>
+      <a class="btn" href="/caretaker" style="padding:0.8rem 1.4rem; font-size:0.95rem;">Open Caretaker Dashboard</a>
+      <a class="btn" href="/setup" style="padding:0.8rem 1.4rem; font-size:0.95rem;">Setup &amp; Calibration</a>
+    </div>
+
+    <div class="hero-grid">
+      <div class="card">
+        <div class="meta" style="color:var(--sky);">01 · Patient Interface</div>
+        <h3 style="margin:0.5rem 0 0.4rem;">Maslow 3-Screen Grid</h3>
+        <p class="muted" style="margin:0;">5 color-coded Maslow levels × 6 bilingual needs (English &amp; Roman Urdu) + Something Else + Back + large Yes/No answer screen.</p>
+      </div>
+      <div class="card">
+        <div class="meta" style="color:var(--emerald);">02 · Mobile Caretaker</div>
+        <h3 style="margin:0.5rem 0 0.4rem;">Real-Time WebSocket Alerts</h3>
+        <p class="muted" style="margin:0;">Sound beep + vibration alerts, 3 exact reply buttons per need, quick Yes/No questions, and live lifecycle state tracking.</p>
+      </div>
+      <div class="card">
+        <div class="meta" style="color:var(--amber);">03 · Private &amp; Fast</div>
+        <h3 style="margin:0.5rem 0 0.4rem;">6-Second AI Fallback</h3>
+        <p class="muted" style="margin:0;">Webcam frames stay strictly inside your browser. Gemini/Ollama messages fall back instantly to safe templates within 6 seconds.</p>
+      </div>
+    </div>
+  </main>
+  <script>
+    if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(() => {});
+    let dp = null;
+    const btn = document.getElementById("installBtn");
+    window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); dp = e; btn.style.display = "inline-flex"; });
+    btn.addEventListener("click", async () => { if (!dp) return; dp.prompt(); const r = await dp.userChoice; if (r.outcome === "accepted") btn.style.display = "none"; dp = null; });
+  </script>
+</body>
+</html>

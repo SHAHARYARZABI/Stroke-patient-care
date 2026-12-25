@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1117" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="/static/icon.svg" />
+  <title>Setup &amp; Calibration — Stroke Patient</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand-wrap" href="/">
+      <span class="brand-mark">S</span>
+      <span>Stroke Patient</span>
+    </a>
+    <nav class="nav">
+      <a href="/">Overview</a>
+      <a href="/patient">Patient</a>
+      <a href="/caretaker">Caretaker</a>
+      <a href="/setup" class="active">Setup</a>
+    </nav>
+    <button id="saveBtn" class="btn btn-primary">Save Settings</button>
+  </header>
+  <main class="container" style="max-width:920px;">
+    <h1 style="margin:0 0 0.35rem; font-size:1.8rem;">Setup, Calibration &amp; Profile</h1>
+    <p class="muted" style="margin:0 0 1.25rem;">Changes sync instantly across Patient and Caretaker screens. Webcam video never leaves your browser.</p>
+
+    <div class="card">
+      <div class="field-grid">
+        <div class="field">
+          <label for="language">Language</label>
+          <select id="language">
+            <option value="en">English</option>
+            <option value="ur">Roman Urdu</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="selectionMethod">Selection Method</label>
+          <select id="selectionMethod">
+            <option value="pointer_dwell">Hover Dwell (Easiest — Recommended)</option>
+            <option value="voice">Voice Command (Mic)</option>
+            <option value="key_button">Keys 1–8 / Button</option>
+            <option value="blink_scan">Blink Scan (Camera)</option>
+            <option value="eye_gaze">Eye Gaze (Camera)</option>
+            <option value="face_switch">Face Switch (Camera)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="scanSpeedSec">Scan Speed (seconds)</label>
+          <select id="scanSpeedSec">
+            <option value="2">2 seconds</option>
+            <option value="3">3 seconds</option>
+            <option value="4">4 seconds</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="faceGesture">Face Switch Gesture</label>
+          <select id="faceGesture">
+            <option value="blink">Blink</option>
+            <option value="brow">Brow Raise</option>
+            <option value="mouth">Mouth Open</option>
+            <option value="smile">Smile</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="margin-top:1.25rem; padding-top:1.25rem; border-top:1px solid var(--border);">
+        <label class="meta">Detection Threshold: <strong id="thVal" style="color:var(--text);">0.45</strong></label>
+        <input id="faceThreshold" type="range" min="0.15" max="0.95" step="0.01" value="0.45" style="display:block; width:100%; max-width:420px; margin:0.5rem 0 1rem;" />
+
+        <div style="display:flex; flex-wrap:wrap; gap:0.65rem;">
+          <button id="camCalibBtn" class="btn">Enable Webcam</button>
+          <button id="autoCalibBtn" class="btn btn-primary">Auto-Set Threshold</button>
+          <button id="resetBtn" class="btn btn-danger">Reset Order &amp; History</button>
+        </div>
+        <video id="calibVideo" playsinline muted style="display:none; width:200px; height:136px; margin-top:1rem; border-radius:12px; border:1px solid var(--border-strong); transform:scaleX(-1); object-fit:cover;"></video>
+        <p id="calibMsg" class="muted" style="margin:0.8rem 0 0;"></p>
+      </div>
+    </div>
+  </main>
+  <script type="module" src="/static/setup.js"></script>
+</body>
+</html>

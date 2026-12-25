@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1117" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Stroke Patient" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="/static/icon.svg" />
+  <link rel="apple-touch-icon" href="/static/apple-touch-icon.png" />
+  <title>Caretaker — Stroke Patient</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand-wrap" href="/">
+      <span class="brand-mark">S</span>
+      <span>Stroke Patient</span>
+    </a>
+    <nav class="nav">
+      <a href="/">Overview</a>
+      <a href="/patient">Patient</a>
+      <a href="/caretaker" class="active">Caretaker</a>
+      <a href="/setup">Setup</a>
+    </nav>
+    <div style="display:flex; gap:0.45rem; flex-wrap:wrap; align-items:center;">
+      <button id="installBtn" class="btn btn-primary" style="display:none;">Install App</button>
+      <span id="notificationStatus" class="btn" role="status" aria-live="polite">Notifications: Checking...</span>
+      <button id="notificationBell" class="notification-bell" type="button" aria-label="Patient notifications" title="Patient notifications">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path>
+          <path d="M10 21h4"></path>
+        </svg>
+        <span id="notificationUnread" class="notification-unread" hidden>0</span>
+      </button>
+      <button id="soundBtn" class="btn btn-active-green">Sound: On</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <p id="pushStatus" class="meta" role="status" aria-live="polite"></p>
+    <section id="pairCard" class="card" style="border-color:rgba(56,189,248,0.55); background:rgba(12,74,110,0.22);">
+      <strong style="font-size:1.05rem;">Connect to Your Patient</strong>
+      <p class="meta" style="margin:0.3rem 0 0.8rem;">Patient screen par dikhne wala 6-digit code daalein taake sirf aapke patient ki needs yahan notify hon.</p>
+      <form id="pairForm" style="display:flex; gap:0.55rem; flex-wrap:wrap; align-items:center;">
+        <input
+          id="pairInput"
+          type="text"
+          inputmode="numeric"
+          maxlength="7"
+          placeholder="e.g. 482910"
+          style="width:190px; padding:0.7rem 0.9rem; border-radius:10px; border:1px solid var(--border-strong); background:#0b1117; color:var(--text); font-family:monospace; font-size:1.25rem; letter-spacing:0.18em; text-align:center;"
+        />
+        <button class="btn btn-primary" type="submit" style="padding:0.75rem 1.3rem;">Connect</button>
+      </form>
+      <p id="pairErr" class="meta" style="color:#fca5a5; margin:0.45rem 0 0; display:none;">Please enter a valid 6-digit code.</p>
+    </section>
+
+    <div id="dashboardArea" style="display:none;">
+      <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:0.75rem; margin-bottom:1.15rem;">
+        <div>
+          <div style="display:flex; align-items:center; gap:0.6rem; flex-wrap:wrap;">
+            <h1 style="margin:0; font-size:1.75rem;">Caretaker Dashboard</h1>
+            <span class="meta" style="color:#7dd3fc; font-family:monospace; font-weight:700;">Code: <span id="pairedCodeText">------</span></span>
+            <button id="switchRoomBtn" class="mini-btn" style="width:auto; padding:0 0.55rem; font-size:0.72rem;">Switch</button>
+          </div>
+          <p id="connInfo" class="muted" style="margin:0.3rem 0 0;">Connecting to real-time alerts...</p>
+        </div>
+        <div id="statsLine" class="meta">0 open · 0 answered · 0 total</div>
+      </div>
+
+      <div class="card ask">
+        <strong style="font-size:0.95rem;">Ask Patient (Yes / No)</strong>
+        <p class="meta" style="margin:0.25rem 0 0;">Tap a quick question or type your own to open YES/NO on the patient screen.</p>
+        <div id="quickChips" class="reply-row"></div>
+        <form id="askForm" style="display:flex; gap:0.5rem; margin-top:0.85rem; flex-wrap:wrap;">
+          <input id="askInput" type="text" placeholder="Type a short yes/no question..." style="flex:1; min-width:220px; padding:0.65rem 0.85rem; border-radius:10px; border:1px solid var(--border-strong); background:#0b1117; color:var(--text);" />
+          <button class="btn btn-primary" type="submit">Ask Patient</button>
+        </form>
+      </div>
+
+      <div id="feed"></div>
+    </div>
+  </main>
+
+  <script src="/static/caretaker.js?v=3.1"></script>
+</body>
+</html>
